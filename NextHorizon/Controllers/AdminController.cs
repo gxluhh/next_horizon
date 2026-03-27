@@ -22,7 +22,7 @@
             private readonly IPasswordHasher<object> _passwordHasher;
 
 
-            //tanginamo
+            //wtf
             // Constructor to inject configuration
             public AdminController(IConfiguration configuration)
             {
@@ -1292,7 +1292,47 @@
                 return viewModel;
             }
 
-            private async Task LogAdminAction(int staffId, string adminName, string action, string target, string status, string details = null)
+        public IActionResult Products()
+        {
+            var viewModel = new FinanceRequestsViewModel
+            {
+                PendingProducts = new List<PendingProductItem>
+                {
+                    new PendingProductItem
+                    {
+                        ProductId = 1,
+                        ProductName = "Mechanical Keyboard K87",
+                        SkuReference = "KB-RGB-87",
+                        Category = "Peripherals",
+                        BasePrice = 3450.00m,
+                        StockQuantity = 25,
+                        ShopName = "TechGear Hub",
+                        SubmittedAt = new DateTime(2026, 03, 27),
+                        MainImage = "/images/products/keyboard.jpg"
+                    },
+                    new PendingProductItem
+                    {
+                        ProductId = 2,
+                        ProductName = "Cotton Oversized Tee",
+                        SkuReference = "AP-TS-OV",
+                        Category = "Apparel",
+                        BasePrice = 850.00m,
+                        SalePrice = 750.00m, // Renders the red price in your screenshot
+                        StockQuantity = 100,
+                        ShopName = "Luxe Apparel",
+                        SubmittedAt = new DateTime(2026, 03, 26),
+                        MainImage = "/images/products/tee.jpg"
+                    }
+                }
+            };
+
+            return View(viewModel);
+        }
+
+
+
+
+        private async Task LogAdminAction(int staffId, string adminName, string action, string target, string status, string details = null)
             {
                 try
                 {

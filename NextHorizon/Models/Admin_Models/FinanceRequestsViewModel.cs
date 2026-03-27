@@ -7,6 +7,7 @@ namespace NextHorizon.Models.Admin_Models
     {
         public List<PayoutRequest> PendingPayouts { get; set; } = new List<PayoutRequest>();
         public List<DiscountRequest> PendingDiscounts { get; set; } = new List<DiscountRequest>();
+        public List<PendingProductItem> PendingProducts { get; set; } = new List<PendingProductItem>();
         public decimal TotalPendingPayoutAmount { get; set; }
         public int TotalPendingDiscountsCount { get; set; }
     }
@@ -28,6 +29,26 @@ namespace NextHorizon.Models.Admin_Models
         public string SellerEmail { get; set; }
         public string BankName { get; set; }
     }
+
+    public class PendingProductItem
+    {
+        public int ProductId { get; set; }
+        public string ProductName { get; set; } = string.Empty;
+        public string SkuReference { get; set; } = string.Empty;
+        public string Category { get; set; } = string.Empty;
+        public string ShopName { get; set; } = string.Empty;
+        public string SellerName { get; set; } = string.Empty;
+
+        // BasePrice is the stored value; Price is the alias for your existing View code
+        public decimal BasePrice { get; set; }
+        public decimal Price => BasePrice;
+
+        public decimal? SalePrice { get; set; }
+        public int StockQuantity { get; set; }
+        public string MainImage { get; set; } = string.Empty;
+        public DateTime SubmittedAt { get; set; }
+    }
+
 
     public class DiscountRequest
     {

@@ -1,0 +1,77 @@
+﻿/* Typography & Shapes */
+.text-poppins {
+    font-family: 'Poppins', sans-serif;
+}
+
+.tiny {
+    font-size: 0.72rem;
+}
+
+.uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rounded-5 {
+    border-radius: 2rem !important;
+}
+
+.rounded-4 {
+    border-radius: 1.25rem !important;
+}
+
+/* Modal Size Fixes */
+#productActionModal .modal-dialog {
+    max-width: 400px; /* Small and compact */
+}
+
+#productViewModal .modal-dialog {
+    max-width: 450px; /* Perfectly sized for the preview */
+}
+
+.modal-icon-circle {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Colors */
+.bg-approve-light {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.bg-decline-light {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+
+/* Table */
+#pendingProductsTable thead th {
+    padding: 18px 12px;
+    font-size: 0.75rem;
+    color: #000;
+}
+
+#pendingProductsTable tbody tr {
+    border-bottom: 1px solid #f2f2f2;
+}
+
+/* Buttons & Toasts */
+.btn-success {
+    background-color: #1b8a5a;
+    border: none;
+}
+
+.btn-danger {
+    background-color: #e33447;
+    border: none;
+}
+
+.toast {
+    min-width: 300px;
+    border: none;
+}
